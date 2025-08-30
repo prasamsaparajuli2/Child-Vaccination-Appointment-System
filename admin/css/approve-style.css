@@ -1,0 +1,165 @@
+/* schedulemanage.css - VaccineCare Admin Schedule Management */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom right, #e0f7fa, #f2fbff);
+  color: #1e2a3a;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.back-button {
+  display: inline-block;
+  background-color: #00bcd4;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+}
+
+.back-button:hover {
+  background-color: #009cb5;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #007c91;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.form-box {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.form-box input, .form-box button {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.form-box input {
+  flex: 1 1 200px;
+}
+
+.form-box button {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.form-box button:hover {
+  background-color: #009cb5;
+}
+
+.section-title {
+  font-size: 22px;
+  color: #1e2a3a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+table th, table td {
+  padding: 14px;
+  border: 1px solid #e0f3ff;
+  text-align: left;
+}
+
+table th {
+  background-color: #e0f7fa;
+  color: #007c91;
+}
+
+table td a {
+  color: #e53935;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+table td a:hover {
+  text-decoration: underline;
+}
+
+.back-link {
+  text-align: left;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.back-link .back-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 8px;
+  background-color: #00bcd4;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.back-link .back-button:hover {
+  background-color: #009cb5;
+}
+
+.btn {
+  padding: 6px 10px;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-right: 5px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.btn-approve {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.btn-reject {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-complete {
+  background-color: #3498db;
+  color: white;
+}
+
+.status-completed {
+  color: green;
+  font-weight: bold;
+}
+
+.status-cancelled {
+  color: red;
+  font-weight: bold;
+}

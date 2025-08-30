@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vaccination Login/Register</title>
+  <link rel="stylesheet" href="css/user-style.css">
+</head>
+<body>
+
+  <div class="auth-scene">
+    <div class="auth-card" id="authCard">
+
+      <!-- Login -->
+      <div class="auth-face auth-front">
+        <div class="doctor-image">
+          <img src="images/doctor.png" alt="Doctor waving" />
+        </div>
+
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to manage your child's vaccination records</p>
+        <form action="user_login.php" method="POST">
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit">Login</button>
+        </form>
+        <p class="switch-link">
+          Don’t have an account? <a onclick="flipToRegister()">Register</a>
+        </p>
+      </div>
+
+      <!-- Register -->
+      <div class="auth-face auth-back">
+        <div class="doctor-image">
+          <img src="images/doctor-register.png" alt="Doctor waving" />
+        </div>
+
+        <h2>User Registration</h2>
+        <p class="subtitle">Create an account to track vaccinations</p>
+        <form action="user_register.php" method="POST" onsubmit="return validateForm()">
+          <input type="text" name="parent_name" placeholder="Parent's Full Name" required>
+          <input type="text" name="baby_name" placeholder="Baby's Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+
+          <!-- Phone number validation -->
+          <input type="text" name="phone" id="phone" placeholder="Phone Number" required 
+                 pattern="[0-9]{10}" title="Please enter a 10-digit phone number">
+
+          <label>Child Date of Birth:</label>
+          <input type="date" name="child_dob" required>
+          
+          <label for="child_gender">Child Gender:</label>
+          <input type="text" name="child_gender" id="child_gender" placeholder="Male or Female" required>
+
+          <input type="number" name="child_weight" min="1" step="1" placeholder="Child Weight (kg)" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+          <button type="submit">Register</button>
+        </form>
+        <p class="switch-link">
+          Already have an account? <a onclick="flipToLogin()">Login</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function flipToRegister() {
+      document.getElementById('authCard').classList.add('flipped');
+    }
+
+    function flipToLogin() {
+      document.getElementById('authCard').classList.remove('flipped');
+    }
+
+    // Extra JavaScript validation
+    function validateForm() {
+      const phone = document.getElementById('phone').value.trim();
+      const phonePattern = /^[0-9]{10}$/;
+
+      if (!phonePattern.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+

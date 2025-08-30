@@ -1,0 +1,145 @@
+/* admindashboard.css - Admin in VaccineCare Theme with Dashboard Cards */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom right, #e0f7fa, #f2fbff);
+  min-height: 100vh;
+  color: #1e2a3a;
+}
+
+/* HEADER */
+.navbar {
+  background: #ffffff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e0f3ff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #00bcd4;
+  gap: 10px;
+}
+
+.logo i {
+  font-size: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #1e2a3a;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 14px;
+  transition: all 0.3s;
+  border-radius: 8px;
+}
+
+.nav-links a:hover {
+  background-color: #e0f7fa;
+  color: #00bcd4;
+  box-shadow: 0 2px 6px rgba(0, 188, 212, 0.15);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  padding: 60px 20px;
+  background-color: #e8f9ff;
+  text-align: center;
+}
+
+.main-content h2 {
+  font-size: 38px;
+  font-weight: 700;
+  color: #007c91;
+  animation: fadeIn 0.8s ease-in-out;
+  margin-bottom: 40px;
+}
+
+.dashboard-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+  width: 250px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card h3 {
+  color: #00bcd4;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 16px;
+  color: #406070;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .main-content h2 {
+    font-size: 28px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+

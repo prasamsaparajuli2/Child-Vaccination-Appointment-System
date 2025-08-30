@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vaccine Care - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #e6f2ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .toggle-container {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .toggle-container button {
+      background-color: #d0e6ff;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .toggle-container button.active {
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .input-box {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .input-box label {
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: #fff;
+      padding: 0 5px;
+      font-size: 13px;
+      color: #007bff;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    #userForm, #adminForm {
+      display: none;
+    }
+
+    #userForm.active, #adminForm.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toggle-container">
+    <button id="parentToggle" class="active">👨‍👩‍👧 Parent</button>
+    <button id="adminToggle">🏥 Health Center</button>
+  </div>
+
+  <!-- Parent Login -->
+  <div class="login-box active-form" id="userForm">
+    <h2>Parent Login</h2>
+    <form action="user_login.php" method="POST">
+      <div class="input-box">
+        <input type="text" name="user" required>
+        <label>Email or Phone</label>
+      </div>
+      <div class="input-box">
+        <input type="password" name="password" required>
+        <label>Password</label>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div class="register-link">
+      Don't have an account? <a href="user_register.html">Register</a>
+    </div>
+  </div>
+
+  <!-- Admin Login -->
+  <div class="login-box" id="adminForm">
+    <h2>Admin Login</h2>
+    <form action="adminlogin.php" method="POST">
+      <div class="input-box">
+        <input type="text" name="email" required>
+        <label>Username</label>
+      </div>
+      <div class="input-box">
+        <input type="password" name="password" required>
+        <label>Password</label>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    const parentBtn = document.getElementById("parentToggle");
+    const adminBtn = document.getElementById("adminToggle");
+    const userForm = document.getElementById("userForm");
+    const adminForm = document.getElementById("adminForm");
+
+    parentBtn.addEventListener("click", () => {
+      parentBtn.classList.add("active");
+      adminBtn.classList.remove("active");
+      userForm.classList.add("active");
+      adminForm.classList.remove("active");
+    });
+
+    adminBtn.addEventListener("click", () => {
+      adminBtn.classList.add("active");
+      parentBtn.classList.remove("active");
+      adminForm.classList.add("active");
+      userForm.classList.remove("active");
+    });
+  </script>
+
+</body>
+</html>
+

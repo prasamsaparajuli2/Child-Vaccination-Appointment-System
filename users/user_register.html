@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Register</title>
+  <link rel="stylesheet" href="css/user-style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>User Registration</h2>
+    <form action="user_register.php" method="POST">
+      <input type="text" name="parent_name" placeholder="Parent's Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="phone" placeholder="Phone Number" required>
+      <label>Child Date of Birth:</label>
+      <input type="date" name="child_dob" required>
+      <input type="number" name="child_weight" min="1" step="1" placeholder="Child Weight (kg)" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <button type="submit">Register</button>
+    </form>
+    <div class="switch-link">
+      Already have an account? <a href="user_login.html">Login</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* style.css - Admin Login with Enhanced Effects */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom right, #c1f0f6, #f2fbff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 188, 212, 0.2);
+  animation: slideIn 0.8s ease forwards;
+  transform: translateY(30px);
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.login-box h2 {
+  font-size: 32px;
+  color: #007c91;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.input-box {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 14px 12px;
+  font-size: 16px;
+  border: 2px solid #b2ebf2;
+  border-radius: 12px;
+  background: #f9ffff;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.input-box input:focus {
+  border-color: #00bcd4;
+  box-shadow: 0 0 8px rgba(0, 188, 212, 0.4);
+}
+
+.input-box label {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  font-size: 16px;
+  color: #666;
+  background: transparent;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label {
+  top: -10px;
+  left: 12px;
+  font-size: 12px;
+  color: #00bcd4;
+  background: #fff;
+  padding: 0 4px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background-color: #00bcd4;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+  background-color: #009cb5;
+  transform: translateY(-2px);
+}
+
+/* Add a subtle logo glow */
+.login-box::before {
+  content: "🩺";
+  font-size: 42px;
+  position: absolute;
+  top: -30px;
+  left: calc(50% - 21px);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
